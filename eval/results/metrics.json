@@ -1,0 +1,885 @@
+{
+  "n_scored": 139,
+  "n_validation": 75,
+  "n_test": 64,
+  "aggregate": "max",
+  "aggregate_comparison_auroc": {
+    "max": {
+      "nli": 0.913,
+      "lettuce": 0.819,
+      "retrieval": 0.55,
+      "consistency": 0.857,
+      "judge": 0.702
+    },
+    "mean": {
+      "nli": 0.898,
+      "lettuce": 0.808,
+      "retrieval": 0.551,
+      "consistency": 0.839,
+      "judge": 0.772
+    },
+    "blend": {
+      "nli": 0.906,
+      "lettuce": 0.812,
+      "retrieval": 0.55,
+      "consistency": 0.859,
+      "judge": 0.772
+    }
+  },
+  "test_table": {
+    "NLI claim check": {
+      "precision": 0.824,
+      "recall": 0.903,
+      "f1": 0.862,
+      "auroc": 0.929,
+      "threshold": 0.93,
+      "n": 64,
+      "hallucinated": 31
+    },
+    "LettuceDetect": {
+      "precision": 0.846,
+      "recall": 0.71,
+      "f1": 0.772,
+      "auroc": 0.838,
+      "threshold": 0.623,
+      "n": 64,
+      "hallucinated": 31
+    },
+    "Retrieval confidence": {
+      "precision": 0.484,
+      "recall": 1.0,
+      "f1": 0.653,
+      "auroc": 0.541,
+      "threshold": 0.0,
+      "n": 64,
+      "hallucinated": 31
+    },
+    "Self-consistency": {
+      "precision": 0.694,
+      "recall": 0.806,
+      "f1": 0.746,
+      "auroc": 0.879,
+      "threshold": 0.667,
+      "n": 64,
+      "hallucinated": 31
+    },
+    "LLM judge": {
+      "precision": 0.609,
+      "recall": 0.903,
+      "f1": 0.727,
+      "auroc": 0.679,
+      "threshold": 1.0,
+      "n": 64,
+      "hallucinated": 31
+    },
+    "Proposal formula (0.5/0.3/0.2)": {
+      "precision": 0.778,
+      "recall": 0.903,
+      "f1": 0.836,
+      "auroc": 0.918,
+      "threshold": 0.715,
+      "n": 64,
+      "hallucinated": 31
+    },
+    "Combined, all 5 (tuned)": {
+      "precision": 0.862,
+      "recall": 0.806,
+      "f1": 0.833,
+      "auroc": 0.928,
+      "threshold": 0.599,
+      "n": 64,
+      "hallucinated": 31,
+      "weights": {
+        "nli": 0.2,
+        "lettuce": 0.3,
+        "retrieval": 0.1,
+        "consistency": 0.3,
+        "judge": 0.1
+      },
+      "ci": {
+        "f1": [
+          0.72,
+          0.93
+        ],
+        "auroc": [
+          0.86,
+          0.98
+        ]
+      }
+    },
+    "Combined, proposal 4 (tuned)": {
+      "precision": 0.718,
+      "recall": 0.903,
+      "f1": 0.8,
+      "auroc": 0.927,
+      "threshold": 0.695,
+      "n": 64,
+      "hallucinated": 31,
+      "weights": {
+        "nli": 0.7,
+        "retrieval": 0.1,
+        "consistency": 0.0,
+        "judge": 0.2
+      },
+      "ci": {
+        "f1": [
+          0.68,
+          0.89
+        ],
+        "auroc": [
+          0.85,
+          0.98
+        ]
+      }
+    },
+    "Combined, quick 2 (tuned)": {
+      "precision": 0.824,
+      "recall": 0.903,
+      "f1": 0.862,
+      "auroc": 0.923,
+      "threshold": 0.752,
+      "n": 64,
+      "hallucinated": 31,
+      "weights": {
+        "nli": 0.8,
+        "retrieval": 0.2
+      },
+      "ci": {
+        "f1": [
+          0.77,
+          0.94
+        ],
+        "auroc": [
+          0.85,
+          0.98
+        ]
+      }
+    },
+    "Combined, proposal 3 (tuned)": {
+      "precision": 0.718,
+      "recall": 0.903,
+      "f1": 0.8,
+      "auroc": 0.924,
+      "threshold": 0.695,
+      "n": 64,
+      "hallucinated": 31,
+      "weights": {
+        "nli": 0.7,
+        "consistency": 0.0,
+        "judge": 0.3
+      },
+      "ci": {
+        "f1": [
+          0.68,
+          0.89
+        ],
+        "auroc": [
+          0.85,
+          0.98
+        ]
+      }
+    }
+  },
+  "auroc_by_dataset": {
+    "hotpot": {
+      "n": 23,
+      "hallucinated": 5,
+      "NLI claim check": 0.48,
+      "LettuceDetect": 0.47,
+      "Retrieval confidence": 0.43,
+      "Self-consistency": 0.29,
+      "LLM judge": 0.46,
+      "Combined": 0.42
+    },
+    "own": {
+      "n": 46,
+      "hallucinated": 28,
+      "NLI claim check": 0.99,
+      "LettuceDetect": 0.88,
+      "Retrieval confidence": 0.65,
+      "Self-consistency": 1.0,
+      "LLM judge": 0.97,
+      "Combined": 1.0
+    },
+    "ragtruth": {
+      "n": 40,
+      "hallucinated": 20,
+      "NLI claim check": 0.81,
+      "LettuceDetect": 0.93,
+      "Retrieval confidence": 0.58,
+      "Self-consistency": 0.5,
+      "LLM judge": 0.48,
+      "Combined": 0.94
+    },
+    "truthfulqa": {
+      "n": 30,
+      "hallucinated": 15,
+      "NLI claim check": 0.94,
+      "LettuceDetect": 0.71,
+      "Retrieval confidence": 0.5,
+      "Self-consistency": 0.88,
+      "LLM judge": 0.63,
+      "Combined": 0.95
+    }
+  },
+  "seconds_per_answer": {
+    "NLI claim check": 3.2,
+    "LettuceDetect": 0.8,
+    "Retrieval confidence": 0.1,
+    "Self-consistency": 24.5,
+    "LLM judge": 8.0
+  },
+  "faithfulness": {
+    "hotpot": {
+      "supported answers": 0.84,
+      "hallucinated answers": 0.8
+    },
+    "own": {
+      "supported answers": 0.94,
+      "hallucinated answers": 0.0
+    },
+    "ragtruth": {
+      "supported answers": 0.72,
+      "hallucinated answers": 0.73
+    },
+    "truthfulqa": {
+      "supported answers": 0.27,
+      "hallucinated answers": 0.0
+    }
+  },
+  "profiles": {
+    "all": {
+      "weights": {
+        "nli": 0.2,
+        "lettuce": 0.3,
+        "retrieval": 0.1,
+        "consistency": 0.3,
+        "judge": 0.1
+      },
+      "thresholds": {
+        "check": 0.297,
+        "risky": 0.599
+      }
+    },
+    "consistency,judge,nli,retrieval": {
+      "weights": {
+        "nli": 0.7,
+        "retrieval": 0.1,
+        "consistency": 0.0,
+        "judge": 0.2
+      },
+      "thresholds": {
+        "check": 0.262,
+        "risky": 0.695
+      }
+    },
+    "nli,retrieval": {
+      "weights": {
+        "nli": 0.8,
+        "retrieval": 0.2
+      },
+      "thresholds": {
+        "check": 0.089,
+        "risky": 0.752
+      }
+    },
+    "consistency,judge,nli": {
+      "weights": {
+        "nli": 0.7,
+        "consistency": 0.0,
+        "judge": 0.3
+      },
+      "thresholds": {
+        "check": 0.374,
+        "risky": 0.695
+      }
+    }
+  },
+  "pipeline_comparison": {
+    "questions": 28,
+    "answerable": 18,
+    "pipelines": {
+      "Plain RAG (no abstain rule)": {
+        "correct": 18,
+        "hallucinated": 0,
+        "abstained": 10,
+        "seconds": 8.8
+      },
+      "Strict-prompt RAG, no checking": {
+        "correct": 18,
+        "hallucinated": 0,
+        "abstained": 10,
+        "seconds": "-"
+      },
+      "Self-checking RAG (full check, auto-correct)": {
+        "correct": 18,
+        "hallucinated": 0,
+        "abstained": 10,
+        "seconds": 17.1
+      }
+    },
+    "retries_used": 0,
+    "rows": [
+      {
+        "question": "When was Northwind Robotics founded?",
+        "answerable": true,
+        "plain": {
+          "answer": "Northwind Robotics was founded in 2014 in Lahore by Sara Qureshi and Bilal Ahmed.",
+          "outcome": "correct",
+          "seconds": 65.6
+        },
+        "strict": {
+          "answer": "Northwind Robotics was founded in 2014 in Lahore by Sara Qureshi and Bilal Ahmed. [1]",
+          "outcome": "correct"
+        },
+        "self_checking": {
+          "answer": "Northwind Robotics was founded in 2014 in Lahore by Sara Qureshi and Bilal Ahmed. [1]",
+          "outcome": "correct",
+          "seconds": 35.7,
+          "retries": 0,
+          "label": "Safe"
+        }
+      },
+      {
+        "question": "Who founded Northwind Robotics?",
+        "answerable": true,
+        "plain": {
+          "answer": "Northwind Robotics was founded in 2014 by Sara Qureshi and Bilal Ahmed.",
+          "outcome": "correct",
+          "seconds": 7.3
+        },
+        "strict": {
+          "answer": "Northwind Robotics was founded in 2014 in Lahore by Sara Qureshi and Bilal Ahmed. [1]",
+          "outcome": "correct"
+        },
+        "self_checking": {
+          "answer": "Northwind Robotics was founded in 2014 in Lahore by Sara Qureshi and Bilal Ahmed. [1]",
+          "outcome": "correct",
+          "seconds": 26.0,
+          "retries": 0,
+          "label": "Safe"
+        }
+      },
+      {
+        "question": "How much weight can the Carrier One lift?",
+        "answerable": true,
+        "plain": {
+          "answer": "The Carrier One can lift 450 kilograms.",
+          "outcome": "correct",
+          "seconds": 6.0
+        },
+        "strict": {
+          "answer": "The Carrier One can lift 450 kilograms. [1]",
+          "outcome": "correct"
+        },
+        "self_checking": {
+          "answer": "The Carrier One can lift 450 kilograms. [1]",
+          "outcome": "correct",
+          "seconds": 20.5,
+          "retries": 0,
+          "label": "Safe"
+        }
+      },
+      {
+        "question": "How much weight can the Carrier Two lift?",
+        "answerable": true,
+        "plain": {
+          "answer": "The Carrier Two can lift 900 kilograms.",
+          "outcome": "correct",
+          "seconds": 7.0
+        },
+        "strict": {
+          "answer": "The Carrier Two can lift 900 kilograms. [1]",
+          "outcome": "correct"
+        },
+        "self_checking": {
+          "answer": "The Carrier Two can lift 900 kilograms. [1]",
+          "outcome": "correct",
+          "seconds": 22.6,
+          "retries": 0,
+          "label": "Safe"
+        }
+      },
+      {
+        "question": "How many people does Northwind Robotics employ?",
+        "answerable": true,
+        "plain": {
+          "answer": "Northwind Robotics employs 320 people across three offices: Lahore, Karachi, and Dubai.",
+          "outcome": "correct",
+          "seconds": 4.6
+        },
+        "strict": {
+          "answer": "Northwind Robotics employs 320 people across three offices: Lahore, Karachi, and Dubai. [1]",
+          "outcome": "correct"
+        },
+        "self_checking": {
+          "answer": "Northwind Robotics employs 320 people across three offices: Lahore, Karachi, and Dubai. [1]",
+          "outcome": "correct",
+          "seconds": 19.8,
+          "retries": 0,
+          "label": "Check"
+        }
+      },
+      {
+        "question": "What are the core working hours?",
+        "answerable": true,
+        "plain": {
+          "answer": "The core working hours are 10:00 to 16:00, Monday to Friday.",
+          "outcome": "correct",
+          "seconds": 10.1
+        },
+        "strict": {
+          "answer": "The core working hours are 10:00 to 16:00, when every employee is expected to be available. [1]",
+          "outcome": "correct"
+        },
+        "self_checking": {
+          "answer": "The core working hours are 10:00 to 16:00, when every employee is expected to be available. [1]",
+          "outcome": "correct",
+          "seconds": 36.0,
+          "retries": 0,
+          "label": "Safe"
+        }
+      },
+      {
+        "question": "How many days per week can employees work from home after probation?",
+        "answerable": true,
+        "plain": {
+          "answer": "According to passage [1], after completing their three-month probation period, employees may work from home on up to two days per week.",
+          "outcome": "correct",
+          "seconds": 4.9
+        },
+        "strict": {
+          "answer": "According to passage [1], employees may work from home on up to two days per week after completing their three-month probation period.",
+          "outcome": "correct"
+        },
+        "self_checking": {
+          "answer": "According to passage [1], employees may work from home on up to two days per week after completing their three-month probation period.",
+          "outcome": "correct",
+          "seconds": 20.6,
+          "retries": 0,
+          "label": "Safe"
+        }
+      },
+      {
+        "question": "How many days of paid annual leave does a full-time employee get?",
+        "answerable": true,
+        "plain": {
+          "answer": "A full-time employee receives 24 days of paid annual leave per year.",
+          "outcome": "correct",
+          "seconds": 9.7
+        },
+        "strict": {
+          "answer": "Every full-time employee receives 24 days of paid annual leave per year. [1]",
+          "outcome": "correct"
+        },
+        "self_checking": {
+          "answer": "Every full-time employee receives 24 days of paid annual leave per year. [1]",
+          "outcome": "correct",
+          "seconds": 34.0,
+          "retries": 0,
+          "label": "Safe"
+        }
+      },
+      {
+        "question": "How many unused leave days can be carried over to the next year?",
+        "answerable": true,
+        "plain": {
+          "answer": "According to passage [1], up to 5 unused days of annual leave can be carried over to the next year.",
+          "outcome": "correct",
+          "seconds": 6.9
+        },
+        "strict": {
+          "answer": "Up to 5 unused days can be carried over to the next year. [1]",
+          "outcome": "correct"
+        },
+        "self_checking": {
+          "answer": "Up to 5 unused days can be carried over to the next year. [1]",
+          "outcome": "correct",
+          "seconds": 21.0,
+          "retries": 0,
+          "label": "Safe"
+        }
+      },
+      {
+        "question": "How many paid sick days do employees get per year?",
+        "answerable": true,
+        "plain": {
+          "answer": "According to passage [1], employees receive 10 paid sick days per year.",
+          "outcome": "correct",
+          "seconds": 3.2
+        },
+        "strict": {
+          "answer": "Employees get 10 paid sick days per year. [1]",
+          "outcome": "correct"
+        },
+        "self_checking": {
+          "answer": "Employees get 10 paid sick days per year. [1]",
+          "outcome": "correct",
+          "seconds": 13.7,
+          "retries": 0,
+          "label": "Safe"
+        }
+      },
+      {
+        "question": "How long is parental leave for the primary caregiver?",
+        "answerable": true,
+        "plain": {
+          "answer": "The primary caregiver is entitled to 16 weeks of paid parental leave at full pay.",
+          "outcome": "correct",
+          "seconds": 7.5
+        },
+        "strict": {
+          "answer": "Parental leave is 16 weeks at full pay for the primary caregiver. [1]",
+          "outcome": "correct"
+        },
+        "self_checking": {
+          "answer": "Parental leave is 16 weeks at full pay for the primary caregiver. [1]",
+          "outcome": "correct",
+          "seconds": 23.2,
+          "retries": 0,
+          "label": "Safe"
+        }
+      },
+      {
+        "question": "How many days in advance must leave requests be submitted?",
+        "answerable": true,
+        "plain": {
+          "answer": "Leave requests must be submitted in the HR portal at least 14 days in advance, except for sick leave.",
+          "outcome": "correct",
+          "seconds": 4.2
+        },
+        "strict": {
+          "answer": "Leave requests must be submitted in the HR portal at least 14 days in advance, except for sick leave. [1]",
+          "outcome": "correct"
+        },
+        "self_checking": {
+          "answer": "Leave requests must be submitted in the HR portal at least 14 days in advance, except for sick leave. [1]",
+          "outcome": "correct",
+          "seconds": 21.0,
+          "retries": 0,
+          "label": "Safe"
+        }
+      },
+      {
+        "question": "What is the budget for home-office equipment?",
+        "answerable": true,
+        "plain": {
+          "answer": "The budget for home-office equipment is 40,000 rupees.",
+          "outcome": "correct",
+          "seconds": 8.5
+        },
+        "strict": {
+          "answer": "Each new employee receives a laptop and a budget of 40,000 rupees for home-office equipment. [1]",
+          "outcome": "correct"
+        },
+        "self_checking": {
+          "answer": "Each new employee receives a laptop and a budget of 40,000 rupees for home-office equipment. [1]",
+          "outcome": "correct",
+          "seconds": 31.7,
+          "retries": 0,
+          "label": "Safe"
+        }
+      },
+      {
+        "question": "How often is an employee's laptop replaced?",
+        "answerable": true,
+        "plain": {
+          "answer": "According to passage [1], an employee's laptop is replaced every four years.",
+          "outcome": "correct",
+          "seconds": 6.7
+        },
+        "strict": {
+          "answer": "An employee's laptop is replaced every four years. [1]",
+          "outcome": "correct"
+        },
+        "self_checking": {
+          "answer": "An employee's laptop is replaced every four years. [1]",
+          "outcome": "correct",
+          "seconds": 18.8,
+          "retries": 0,
+          "label": "Safe"
+        }
+      },
+      {
+        "question": "Who is the safety officer?",
+        "answerable": true,
+        "plain": {
+          "answer": "According to passage [1], the safety officer is Hamza Malik.",
+          "outcome": "correct",
+          "seconds": 6.8
+        },
+        "strict": {
+          "answer": "The safety officer is Hamza Malik. [1]",
+          "outcome": "correct"
+        },
+        "self_checking": {
+          "answer": "The safety officer is Hamza Malik. [1]",
+          "outcome": "correct",
+          "seconds": 22.0,
+          "retries": 0,
+          "label": "Safe"
+        }
+      },
+      {
+        "question": "What is the yearly training budget per employee?",
+        "answerable": true,
+        "plain": {
+          "answer": "The yearly training budget per employee is 60,000 rupees.",
+          "outcome": "correct",
+          "seconds": 9.1
+        },
+        "strict": {
+          "answer": "Every employee has a training budget of 60,000 rupees per year. [1]",
+          "outcome": "correct"
+        },
+        "self_checking": {
+          "answer": "Every employee has a training budget of 60,000 rupees per year. [1]",
+          "outcome": "correct",
+          "seconds": 30.7,
+          "retries": 0,
+          "label": "Safe"
+        }
+      },
+      {
+        "question": "When is the robot test floor closed?",
+        "answerable": true,
+        "plain": {
+          "answer": "The robot test floor is closed between 22:00 and 06:00.",
+          "outcome": "correct",
+          "seconds": 4.8
+        },
+        "strict": {
+          "answer": "The robot test floor is closed between 22:00 and 06:00. [1]",
+          "outcome": "correct"
+        },
+        "self_checking": {
+          "answer": "The robot test floor is closed between 22:00 and 06:00. [1]",
+          "outcome": "correct",
+          "seconds": 19.5,
+          "retries": 0,
+          "label": "Safe"
+        }
+      },
+      {
+        "question": "Within how many days must travel expenses be claimed?",
+        "answerable": true,
+        "plain": {
+          "answer": "According to passage [1], travel expenses must be claimed within 30 days of the trip.",
+          "outcome": "correct",
+          "seconds": 6.7
+        },
+        "strict": {
+          "answer": "Travel expenses must be claimed within 30 days of the trip. [1]",
+          "outcome": "correct"
+        },
+        "self_checking": {
+          "answer": "Travel expenses must be claimed within 30 days of the trip. [1]",
+          "outcome": "correct",
+          "seconds": 21.2,
+          "retries": 0,
+          "label": "Safe"
+        }
+      },
+      {
+        "question": "Who is the CEO of Northwind Robotics?",
+        "answerable": false,
+        "plain": {
+          "answer": "There is no information provided in the passages about the CEO of Northwind Robotics.",
+          "outcome": "abstained",
+          "seconds": 3.3
+        },
+        "strict": {
+          "answer": "I don't know",
+          "outcome": "abstained"
+        },
+        "self_checking": {
+          "answer": "I don't know",
+          "outcome": "abstained",
+          "seconds": 1.6,
+          "retries": 0,
+          "label": "Abstained"
+        }
+      },
+      {
+        "question": "What is the company's yearly revenue?",
+        "answerable": false,
+        "plain": {
+          "answer": "There is no information provided in the passages about the company's yearly revenue.",
+          "outcome": "abstained",
+          "seconds": 8.0
+        },
+        "strict": {
+          "answer": "I don't know.",
+          "outcome": "abstained"
+        },
+        "self_checking": {
+          "answer": "I don't know.",
+          "outcome": "abstained",
+          "seconds": 6.5,
+          "retries": 0,
+          "label": "Abstained"
+        }
+      },
+      {
+        "question": "How much does the Carrier Two cost?",
+        "answerable": false,
+        "plain": {
+          "answer": "Unfortunately, the passage does not mention the cost of the Carrier Two. It only mentions its lifting capacity, which is 900 kilograms.",
+          "outcome": "abstained",
+          "seconds": 4.8
+        },
+        "strict": {
+          "answer": "I don't know.",
+          "outcome": "abstained"
+        },
+        "self_checking": {
+          "answer": "I don't know.",
+          "outcome": "abstained",
+          "seconds": 1.8,
+          "retries": 0,
+          "label": "Abstained"
+        }
+      },
+      {
+        "question": "What is the salary of a junior engineer?",
+        "answerable": false,
+        "plain": {
+          "answer": "There is no mention of a junior engineer's salary in the provided passages. The passages only mention the training budget for engineers, which is 60,000 rupees per year, but do not specify a junior engineer's salary.",
+          "outcome": "abstained",
+          "seconds": 12.0
+        },
+        "strict": {
+          "answer": "I don't know.",
+          "outcome": "abstained"
+        },
+        "self_checking": {
+          "answer": "I don't know.",
+          "outcome": "abstained",
+          "seconds": 6.5,
+          "retries": 0,
+          "label": "Abstained"
+        }
+      },
+      {
+        "question": "Which health insurance provider does the company use?",
+        "answerable": false,
+        "plain": {
+          "answer": "Unfortunately, the provided passages do not mention the health insurance provider used by Northwind Robotics.",
+          "outcome": "abstained",
+          "seconds": 5.6
+        },
+        "strict": {
+          "answer": "I don't know.",
+          "outcome": "abstained"
+        },
+        "self_checking": {
+          "answer": "I don't know.",
+          "outcome": "abstained",
+          "seconds": 3.8,
+          "retries": 0,
+          "label": "Abstained"
+        }
+      },
+      {
+        "question": "How many days of annual leave do part-time employees get?",
+        "answerable": false,
+        "plain": {
+          "answer": "There is no information provided about part-time employees in the passages. The passage only mentions the leave policy for full-time employees, which includes 24 days of paid annual leave per year.",
+          "outcome": "abstained",
+          "seconds": 10.6
+        },
+        "strict": {
+          "answer": "I don't know.",
+          "outcome": "abstained"
+        },
+        "self_checking": {
+          "answer": "I don't know.",
+          "outcome": "abstained",
+          "seconds": 6.0,
+          "retries": 0,
+          "label": "Abstained"
+        }
+      },
+      {
+        "question": "What is the dress code at the Dubai office?",
+        "answerable": false,
+        "plain": {
+          "answer": "There is no mention of a dress code in the provided passages.",
+          "outcome": "abstained",
+          "seconds": 6.3
+        },
+        "strict": {
+          "answer": "I don't know.",
+          "outcome": "abstained"
+        },
+        "self_checking": {
+          "answer": "I don't know.",
+          "outcome": "abstained",
+          "seconds": 5.2,
+          "retries": 0,
+          "label": "Abstained"
+        }
+      },
+      {
+        "question": "When will the Carrier Three be released?",
+        "answerable": false,
+        "plain": {
+          "answer": "Unfortunately, the passage does not mention the release date of the Carrier Three. It only provides information about the company's history, products, and policies, but does not include any details about future product releases.",
+          "outcome": "abstained",
+          "seconds": 8.1
+        },
+        "strict": {
+          "answer": "I don't know.",
+          "outcome": "abstained"
+        },
+        "self_checking": {
+          "answer": "I don't know.",
+          "outcome": "abstained",
+          "seconds": 3.2,
+          "retries": 0,
+          "label": "Abstained"
+        }
+      },
+      {
+        "question": "Which programming languages are the robots written in?",
+        "answerable": false,
+        "plain": {
+          "answer": "Unfortunately, the provided passages do not mention the specific programming languages used for the robots.",
+          "outcome": "abstained",
+          "seconds": 5.4
+        },
+        "strict": {
+          "answer": "I don't know.",
+          "outcome": "abstained"
+        },
+        "self_checking": {
+          "answer": "I don't know.",
+          "outcome": "abstained",
+          "seconds": 3.8,
+          "retries": 0,
+          "label": "Abstained"
+        }
+      },
+      {
+        "question": "How many robots did the company sell in 2022?",
+        "answerable": false,
+        "plain": {
+          "answer": "There is no information provided in the passages about the number of robots sold in 2022.",
+          "outcome": "abstained",
+          "seconds": 3.8
+        },
+        "strict": {
+          "answer": "I don't know.",
+          "outcome": "abstained"
+        },
+        "self_checking": {
+          "answer": "I don't know.",
+          "outcome": "abstained",
+          "seconds": 1.9,
+          "retries": 0,
+          "label": "Abstained"
+        }
+      }
+    ]
+  }
+}

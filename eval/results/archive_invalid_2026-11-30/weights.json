@@ -1,0 +1,39 @@
+{
+  "profiles": {
+    "all": {
+      "weights": {
+        "nli": 0.1,
+        "lettuce": 0.0,
+        "retrieval": 0.0,
+        "consistency": 0.9,
+        "judge": 0.0
+      },
+      "thresholds": {
+        "check": 0.768,
+        "risky": 0.874
+      }
+    },
+    "lettuce,nli,retrieval": {
+      "weights": {
+        "nli": 0.7,
+        "lettuce": 0.1,
+        "retrieval": 0.2
+      },
+      "thresholds": {
+        "check": 0.62,
+        "risky": 0.696
+      }
+    },
+    "consistency,judge,nli": {
+      "weights": {
+        "nli": 0.1,
+        "consistency": 0.9,
+        "judge": 0.0
+      },
+      "thresholds": {
+        "check": 0.768,
+        "risky": 0.874
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+# Exact versions that are known to work are in requirements.lock.txt.
+
+# RAG pipeline
+pypdf
+langchain-groq
+sentence-transformers
+transformers
+torch
+chromadb
+rank-bm25
+langchain-core
+langchain-ollama
+langchain-text-splitters
+langgraph
+ollama
+
+# Detection
+lettucedetect
+
+# App
+streamlit
+fastapi
+uvicorn
+python-multipart
+pydantic-settings
+
+# Evaluation
+datasets
+scikit-learn
+pandas
+matplotlib
+
+# Tests
+pytest
+httpx

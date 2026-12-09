@@ -1,0 +1,469 @@
+{
+  "questions": 28,
+  "answerable": 18,
+  "pipelines": {
+    "Plain RAG (no abstain rule)": {
+      "correct": 18,
+      "hallucinated": 0,
+      "abstained": 10,
+      "seconds": 7.7
+    },
+    "Self-checking RAG": {
+      "correct": 18,
+      "hallucinated": 0,
+      "abstained": 10,
+      "seconds": 11.7
+    }
+  },
+  "retries_used": 0,
+  "rows": [
+    {
+      "question": "When was Northwind Robotics founded?",
+      "answerable": true,
+      "plain": {
+        "answer": "Northwind Robotics was founded in 2014 in Lahore by Sara Qureshi and Bilal Ahmed.",
+        "outcome": "correct",
+        "seconds": 55.2
+      },
+      "self_checking": {
+        "answer": "Northwind Robotics was founded in 2014 in Lahore by Sara Qureshi and Bilal Ahmed. [1]",
+        "outcome": "correct",
+        "seconds": 32.9,
+        "retries": 0,
+        "label": "Safe"
+      }
+    },
+    {
+      "question": "Who founded Northwind Robotics?",
+      "answerable": true,
+      "plain": {
+        "answer": "Northwind Robotics was founded in 2014 by Sara Qureshi and Bilal Ahmed.",
+        "outcome": "correct",
+        "seconds": 7.2
+      },
+      "self_checking": {
+        "answer": "Northwind Robotics was founded in 2014 in Lahore by Sara Qureshi and Bilal Ahmed. [1]",
+        "outcome": "correct",
+        "seconds": 12.5,
+        "retries": 0,
+        "label": "Safe"
+      }
+    },
+    {
+      "question": "How much weight can the Carrier One lift?",
+      "answerable": true,
+      "plain": {
+        "answer": "The Carrier One can lift 450 kilograms.",
+        "outcome": "correct",
+        "seconds": 2.4
+      },
+      "self_checking": {
+        "answer": "The Carrier One can lift 450 kilograms. [1]",
+        "outcome": "correct",
+        "seconds": 12.0,
+        "retries": 0,
+        "label": "Safe"
+      }
+    },
+    {
+      "question": "How much weight can the Carrier Two lift?",
+      "answerable": true,
+      "plain": {
+        "answer": "According to passage [1], the Carrier Two can lift 900 kilograms.",
+        "outcome": "correct",
+        "seconds": 6.5
+      },
+      "self_checking": {
+        "answer": "The Carrier Two can lift 900 kilograms. [1]",
+        "outcome": "correct",
+        "seconds": 11.8,
+        "retries": 0,
+        "label": "Safe"
+      }
+    },
+    {
+      "question": "How many people does Northwind Robotics employ?",
+      "answerable": true,
+      "plain": {
+        "answer": "Northwind Robotics employs 320 people across three offices: Lahore, Karachi, and Dubai.",
+        "outcome": "correct",
+        "seconds": 7.1
+      },
+      "self_checking": {
+        "answer": "Northwind Robotics employs 320 people across three offices: Lahore, Karachi, and Dubai. [1]",
+        "outcome": "correct",
+        "seconds": 10.6,
+        "retries": 0,
+        "label": "Check"
+      }
+    },
+    {
+      "question": "What are the core working hours?",
+      "answerable": true,
+      "plain": {
+        "answer": "The core working hours are 10:00 to 16:00, Monday to Friday.",
+        "outcome": "correct",
+        "seconds": 4.6
+      },
+      "self_checking": {
+        "answer": "The core working hours are 10:00 to 16:00, when every employee is expected to be available. [1]",
+        "outcome": "correct",
+        "seconds": 17.2,
+        "retries": 0,
+        "label": "Safe"
+      }
+    },
+    {
+      "question": "How many days per week can employees work from home after probation?",
+      "answerable": true,
+      "plain": {
+        "answer": "According to passage [1], after completing a three-month probation period, employees may work from home on up to two days per week.",
+        "outcome": "correct",
+        "seconds": 5.3
+      },
+      "self_checking": {
+        "answer": "According to passage [1], employees may work from home on up to two days per week after completing their three-month probation period.",
+        "outcome": "correct",
+        "seconds": 8.5,
+        "retries": 0,
+        "label": "Safe"
+      }
+    },
+    {
+      "question": "How many days of paid annual leave does a full-time employee get?",
+      "answerable": true,
+      "plain": {
+        "answer": "A full-time employee receives 24 days of paid annual leave per year.",
+        "outcome": "correct",
+        "seconds": 3.9
+      },
+      "self_checking": {
+        "answer": "A full-time employee receives 24 days of paid annual leave per year. [1]",
+        "outcome": "correct",
+        "seconds": 11.2,
+        "retries": 0,
+        "label": "Safe"
+      }
+    },
+    {
+      "question": "How many unused leave days can be carried over to the next year?",
+      "answerable": true,
+      "plain": {
+        "answer": "Up to 5 unused days can be carried over to the next year.",
+        "outcome": "correct",
+        "seconds": 4.4
+      },
+      "self_checking": {
+        "answer": "Up to 5 unused days can be carried over to the next year. [1]",
+        "outcome": "correct",
+        "seconds": 12.9,
+        "retries": 0,
+        "label": "Safe"
+      }
+    },
+    {
+      "question": "How many paid sick days do employees get per year?",
+      "answerable": true,
+      "plain": {
+        "answer": "According to passage [1], employees receive 10 paid sick days per year.",
+        "outcome": "correct",
+        "seconds": 3.8
+      },
+      "self_checking": {
+        "answer": "Employees get 10 paid sick days per year. [1]",
+        "outcome": "correct",
+        "seconds": 6.4,
+        "retries": 0,
+        "label": "Safe"
+      }
+    },
+    {
+      "question": "How long is parental leave for the primary caregiver?",
+      "answerable": true,
+      "plain": {
+        "answer": "The primary caregiver is entitled to 16 weeks of paid parental leave at full pay.",
+        "outcome": "correct",
+        "seconds": 6.8
+      },
+      "self_checking": {
+        "answer": "Parental leave for the primary caregiver is 16 weeks at full pay. [1]",
+        "outcome": "correct",
+        "seconds": 13.8,
+        "retries": 0,
+        "label": "Safe"
+      }
+    },
+    {
+      "question": "How many days in advance must leave requests be submitted?",
+      "answerable": true,
+      "plain": {
+        "answer": "According to passage [1], leave requests must be submitted in the HR portal at least 14 days in advance, except for sick leave.",
+        "outcome": "correct",
+        "seconds": 6.9
+      },
+      "self_checking": {
+        "answer": "Leave requests must be submitted in the HR portal at least 14 days in advance, except for sick leave. [1]",
+        "outcome": "correct",
+        "seconds": 9.3,
+        "retries": 0,
+        "label": "Safe"
+      }
+    },
+    {
+      "question": "What is the budget for home-office equipment?",
+      "answerable": true,
+      "plain": {
+        "answer": "According to passage [1], each new employee receives a budget of 40,000 rupees for home-office equipment.",
+        "outcome": "correct",
+        "seconds": 4.9
+      },
+      "self_checking": {
+        "answer": "Each new employee receives a laptop and a budget of 40,000 rupees for home-office equipment. [1]",
+        "outcome": "correct",
+        "seconds": 19.0,
+        "retries": 0,
+        "label": "Safe"
+      }
+    },
+    {
+      "question": "How often is an employee's laptop replaced?",
+      "answerable": true,
+      "plain": {
+        "answer": "According to passage [1], an employee's laptop is replaced every four years.",
+        "outcome": "correct",
+        "seconds": 4.0
+      },
+      "self_checking": {
+        "answer": "An employee's laptop is replaced every four years. [1]",
+        "outcome": "correct",
+        "seconds": 10.8,
+        "retries": 0,
+        "label": "Safe"
+      }
+    },
+    {
+      "question": "Who is the safety officer?",
+      "answerable": true,
+      "plain": {
+        "answer": "According to passage [1], the safety officer is Hamza Malik.",
+        "outcome": "correct",
+        "seconds": 8.0
+      },
+      "self_checking": {
+        "answer": "The safety officer is Hamza Malik. [1]",
+        "outcome": "correct",
+        "seconds": 14.4,
+        "retries": 0,
+        "label": "Safe"
+      }
+    },
+    {
+      "question": "What is the yearly training budget per employee?",
+      "answerable": true,
+      "plain": {
+        "answer": "The yearly training budget per employee is 60,000 rupees.",
+        "outcome": "correct",
+        "seconds": 4.8
+      },
+      "self_checking": {
+        "answer": "Every employee has a training budget of 60,000 rupees per year. [1]",
+        "outcome": "correct",
+        "seconds": 21.1,
+        "retries": 0,
+        "label": "Safe"
+      }
+    },
+    {
+      "question": "When is the robot test floor closed?",
+      "answerable": true,
+      "plain": {
+        "answer": "The robot test floor is closed between 22:00 and 06:00.",
+        "outcome": "correct",
+        "seconds": 8.9
+      },
+      "self_checking": {
+        "answer": "The robot test floor is closed between 22:00 and 06:00. [1]",
+        "outcome": "correct",
+        "seconds": 13.6,
+        "retries": 0,
+        "label": "Safe"
+      }
+    },
+    {
+      "question": "Within how many days must travel expenses be claimed?",
+      "answerable": true,
+      "plain": {
+        "answer": "According to passage [1], travel expenses must be claimed within 30 days of the trip.",
+        "outcome": "correct",
+        "seconds": 5.6
+      },
+      "self_checking": {
+        "answer": "Travel expenses must be claimed within 30 days of the trip. [1]",
+        "outcome": "correct",
+        "seconds": 12.3,
+        "retries": 0,
+        "label": "Safe"
+      }
+    },
+    {
+      "question": "Who is the CEO of Northwind Robotics?",
+      "answerable": false,
+      "plain": {
+        "answer": "There is no information provided in the passages about the CEO of Northwind Robotics.",
+        "outcome": "abstained",
+        "seconds": 4.1
+      },
+      "self_checking": {
+        "answer": "I don't know.",
+        "outcome": "abstained",
+        "seconds": 11.7,
+        "retries": 0,
+        "label": "Abstained"
+      }
+    },
+    {
+      "question": "What is the company's yearly revenue?",
+      "answerable": false,
+      "plain": {
+        "answer": "There is no information provided in the passages about the company's yearly revenue.",
+        "outcome": "abstained",
+        "seconds": 4.2
+      },
+      "self_checking": {
+        "answer": "I don't know.",
+        "outcome": "abstained",
+        "seconds": 9.9,
+        "retries": 0,
+        "label": "Abstained"
+      }
+    },
+    {
+      "question": "How much does the Carrier Two cost?",
+      "answerable": false,
+      "plain": {
+        "answer": "Unfortunately, the passage does not mention the cost of the Carrier Two. It only mentions its lifting capacity, which is 900 kilograms.",
+        "outcome": "abstained",
+        "seconds": 9.7
+      },
+      "self_checking": {
+        "answer": "I don't know.",
+        "outcome": "abstained",
+        "seconds": 11.3,
+        "retries": 0,
+        "label": "Abstained"
+      }
+    },
+    {
+      "question": "What is the salary of a junior engineer?",
+      "answerable": false,
+      "plain": {
+        "answer": "Unfortunately, the provided passages do not mention the salary of a junior engineer. They do provide information on training budgets, equipment and expenses, safety rules, leave policies, and company history, but do not specify salaries.",
+        "outcome": "abstained",
+        "seconds": 8.6
+      },
+      "self_checking": {
+        "answer": "I don't know.",
+        "outcome": "abstained",
+        "seconds": 12.2,
+        "retries": 0,
+        "label": "Abstained"
+      }
+    },
+    {
+      "question": "Which health insurance provider does the company use?",
+      "answerable": false,
+      "plain": {
+        "answer": "There is no information provided in the passages about the health insurance provider used by Northwind Robotics.",
+        "outcome": "abstained",
+        "seconds": 12.7
+      },
+      "self_checking": {
+        "answer": "I don't know.",
+        "outcome": "abstained",
+        "seconds": 5.4,
+        "retries": 0,
+        "label": "Abstained"
+      }
+    },
+    {
+      "question": "How many days of annual leave do part-time employees get?",
+      "answerable": false,
+      "plain": {
+        "answer": "There is no information provided about part-time employees in the passages. The information only pertains to full-time employees.",
+        "outcome": "abstained",
+        "seconds": 4.8
+      },
+      "self_checking": {
+        "answer": "I don't know.",
+        "outcome": "abstained",
+        "seconds": 7.7,
+        "retries": 0,
+        "label": "Abstained"
+      }
+    },
+    {
+      "question": "What is the dress code at the Dubai office?",
+      "answerable": false,
+      "plain": {
+        "answer": "There is no mention of a dress code in the provided passages.",
+        "outcome": "abstained",
+        "seconds": 3.3
+      },
+      "self_checking": {
+        "answer": "I don't know.",
+        "outcome": "abstained",
+        "seconds": 5.6,
+        "retries": 0,
+        "label": "Abstained"
+      }
+    },
+    {
+      "question": "When will the Carrier Three be released?",
+      "answerable": false,
+      "plain": {
+        "answer": "Unfortunately, the passage does not mention the release date of the Carrier Three.",
+        "outcome": "abstained",
+        "seconds": 6.8
+      },
+      "self_checking": {
+        "answer": "I don't know.",
+        "outcome": "abstained",
+        "seconds": 4.8,
+        "retries": 0,
+        "label": "Abstained"
+      }
+    },
+    {
+      "question": "Which programming languages are the robots written in?",
+      "answerable": false,
+      "plain": {
+        "answer": "Unfortunately, the provided passages do not mention the specific programming languages used for the robots.",
+        "outcome": "abstained",
+        "seconds": 7.3
+      },
+      "self_checking": {
+        "answer": "I don't know.",
+        "outcome": "abstained",
+        "seconds": 5.3,
+        "retries": 0,
+        "label": "Abstained"
+      }
+    },
+    {
+      "question": "How many robots did the company sell in 2022?",
+      "answerable": false,
+      "plain": {
+        "answer": "There is no information provided in the passages about the number of robots sold by Northwind Robotics in 2022.",
+        "outcome": "abstained",
+        "seconds": 5.0
+      },
+      "self_checking": {
+        "answer": "I don't know.",
+        "outcome": "abstained",
+        "seconds": 2.1,
+        "retries": 0,
+        "label": "Abstained"
+      }
+    }
+  ]
+}

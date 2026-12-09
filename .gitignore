@@ -1,0 +1,20 @@
+.venv/
+models/
+data/chroma/
+data/docs/
+data/logs.db
+eval/data/raw/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# region Not for GitHub
+# Third-party datasets (download them yourself, see eval/) and the proposal PDF
+Documents/
+# Your own uploaded documents and chat logs
+data/docs/
+data/logs.db
+# Local settings and keys
+.env
+*.log

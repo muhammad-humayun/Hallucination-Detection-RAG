@@ -1,0 +1,19 @@
+Northwind Robotics Employee Handbook (fictional sample document for testing)
+
+About the company
+Northwind Robotics was founded in 2014 in Lahore by Sara Qureshi and Bilal Ahmed. The company builds warehouse robots that move shelves between storage areas and packing stations. Its first product, the Carrier One, was released in March 2016 and can lift 450 kilograms. The second product, the Carrier Two, was released in 2021 and can lift 900 kilograms. The company employs 320 people across three offices: Lahore, Karachi and Dubai. The head office is in Lahore.
+
+Working hours
+The standard working week is 40 hours, Monday to Friday. Core hours are 10:00 to 16:00, when every employee is expected to be available. Outside core hours employees may choose their own start and finish times. Employees may work from home on up to two days per week after completing their three-month probation period. During probation, employees work from the office every day.
+
+Leave policy
+Every full-time employee receives 24 days of paid annual leave per year. Up to 5 unused days can be carried over to the next year; any further unused days are lost. Sick leave is 10 paid days per year, and a medical certificate is required for any sickness absence longer than 2 consecutive days. Parental leave is 16 weeks at full pay for the primary caregiver and 4 weeks at full pay for the secondary caregiver. Leave requests must be submitted in the HR portal at least 14 days in advance, except for sick leave.
+
+Equipment and expenses
+Each new employee receives a laptop and a budget of 40,000 rupees for home-office equipment. The laptop is replaced every four years. Travel expenses must be claimed within 30 days of the trip, and any single expense above 25,000 rupees needs approval from a department head before the money is spent. The company does not reimburse traffic fines.
+
+Safety rules
+Nobody may enter the robot test floor without safety shoes and a high-visibility vest. The test floor is closed between 22:00 and 06:00. Every robot on the test floor has a red emergency stop button on its left side. All safety incidents must be reported to the safety officer, Hamza Malik, within 24 hours. New employees complete a two-hour safety course in their first week.
+
+Training
+Every employee has a training budget of 60,000 rupees per year. The budget can be spent on courses, books and conference tickets, but not on travel to conferences. Unused training budget does not carry over. Engineers are expected to give at least one internal talk per year.

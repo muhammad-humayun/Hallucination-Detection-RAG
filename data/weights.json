@@ -1,0 +1,50 @@
+{
+  "profiles": {
+    "all": {
+      "weights": {
+        "nli": 0.2,
+        "lettuce": 0.3,
+        "retrieval": 0.1,
+        "consistency": 0.3,
+        "judge": 0.1
+      },
+      "thresholds": {
+        "check": 0.297,
+        "risky": 0.599
+      }
+    },
+    "consistency,judge,nli,retrieval": {
+      "weights": {
+        "nli": 0.7,
+        "retrieval": 0.1,
+        "consistency": 0.0,
+        "judge": 0.2
+      },
+      "thresholds": {
+        "check": 0.262,
+        "risky": 0.695
+      }
+    },
+    "nli,retrieval": {
+      "weights": {
+        "nli": 0.8,
+        "retrieval": 0.2
+      },
+      "thresholds": {
+        "check": 0.089,
+        "risky": 0.752
+      }
+    },
+    "consistency,judge,nli": {
+      "weights": {
+        "nli": 0.7,
+        "consistency": 0.0,
+        "judge": 0.3
+      },
+      "thresholds": {
+        "check": 0.374,
+        "risky": 0.695
+      }
+    }
+  }
+}
