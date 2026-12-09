@@ -50,7 +50,15 @@ Question -> Retrieve (vector + BM25, fused, re-ranked)
 | `ui/error_page.py`, `eval/errors.py` | The Error analysis tab: every test mistake, with your own review |
 | `eval/` | Test sets, detector runs, metrics, weight tuning, charts |
 | `tests/` | Unit tests (no models needed) |
+| `learn/` | Study guide and hands-on lab (`python -m learn.lab`) |
 | `docs/lessons/` | Ten short lessons, one per topic, with viva questions |
+
+## Learn how it works
+
+[learn/GUIDE.md](learn/GUIDE.md) teaches every part (theory and practice) in the
+order a question travels through the system. `python -m learn.lab 1` ... `9` shows
+each part working: chunks, embeddings, search scores, NLI probabilities, the
+detectors, the score maths and the agent loop.
 
 ## Setup, step by step
 
