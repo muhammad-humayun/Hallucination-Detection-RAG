@@ -54,6 +54,10 @@ Question -> Retrieve (vector + BM25, fused, re-ranked)
 
 ## Setup, step by step
 
+Using an AI coding agent (Codex, GitHub Copilot, Claude Code)? Give it the prompt in
+[SETUP_FOR_AI_AGENT.md](SETUP_FOR_AI_AGENT.md): it lists everything to download and
+checks that the project runs.
+
 ### 1. Install the tools
 
 | Tool | Why | Get it |
