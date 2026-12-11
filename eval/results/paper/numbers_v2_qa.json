@@ -1,0 +1,379 @@
+{
+ "QA (Study 1 scores)": {
+  "type": {
+   "Evident Conflict": {
+    "answers": 26,
+    "NLI": {
+     "auroc": 0.569,
+     "ci": [
+      0.471,
+      0.671
+     ],
+     "flagged share": 0.423
+    },
+    "LettuceDetect": {
+     "auroc": 0.624,
+     "ci": [
+      0.534,
+      0.722
+     ],
+     "flagged share": 0.269
+    },
+    "words": {
+     "auroc": 0.578,
+     "ci": [
+      0.47,
+      0.688
+     ],
+     "flagged share": 0.231
+    }
+   },
+   "Subtle Conflict": {
+    "answers": 0
+   },
+   "Evident Baseless Info": {
+    "answers": 109,
+    "NLI": {
+     "auroc": 0.746,
+     "ci": [
+      0.699,
+      0.793
+     ],
+     "flagged share": 0.578
+    },
+    "LettuceDetect": {
+     "auroc": 0.882,
+     "ci": [
+      0.832,
+      0.926
+     ],
+     "flagged share": 0.734
+    },
+    "words": {
+     "auroc": 0.749,
+     "ci": [
+      0.695,
+      0.801
+     ],
+     "flagged share": 0.55
+    }
+   },
+   "Subtle Baseless Info": {
+    "answers": 40,
+    "NLI": {
+     "auroc": 0.715,
+     "ci": [
+      0.627,
+      0.797
+     ],
+     "flagged share": 0.575
+    },
+    "LettuceDetect": {
+     "auroc": 0.861,
+     "ci": [
+      0.785,
+      0.928
+     ],
+     "flagged share": 0.725
+    },
+    "words": {
+     "auroc": 0.696,
+     "ci": [
+      0.593,
+      0.788
+     ],
+     "flagged share": 0.5
+    }
+   }
+  },
+  "model": {
+   "gpt-3.5-turbo-0613": {
+    "answers": 141,
+    "hallucinated": 5,
+    "mean words": 71.0
+   },
+   "gpt-4-0613": {
+    "answers": 150,
+    "hallucinated": 1,
+    "mean words": 96.9
+   },
+   "llama-2-13b-chat": {
+    "answers": 150,
+    "hallucinated": 36,
+    "mean words": 133.0,
+    "NLI": {
+     "auroc": 0.627,
+     "ci": [
+      0.524,
+      0.73
+     ]
+    },
+    "LettuceDetect": {
+     "auroc": 0.84,
+     "ci": [
+      0.757,
+      0.917
+     ]
+    },
+    "words": {
+     "auroc": 0.671,
+     "ci": [
+      0.566,
+      0.769
+     ]
+    }
+   },
+   "llama-2-70b-chat": {
+    "answers": 149,
+    "hallucinated": 35,
+    "mean words": 120.9,
+    "NLI": {
+     "auroc": 0.629,
+     "ci": [
+      0.526,
+      0.727
+     ]
+    },
+    "LettuceDetect": {
+     "auroc": 0.82,
+     "ci": [
+      0.729,
+      0.901
+     ]
+    },
+    "words": {
+     "auroc": 0.549,
+     "ci": [
+      0.435,
+      0.666
+     ]
+    }
+   },
+   "llama-2-7b-chat": {
+    "answers": 149,
+    "hallucinated": 52,
+    "mean words": 161.6,
+    "NLI": {
+     "auroc": 0.59,
+     "ci": [
+      0.489,
+      0.688
+     ]
+    },
+    "LettuceDetect": {
+     "auroc": 0.755,
+     "ci": [
+      0.668,
+      0.832
+     ]
+    },
+    "words": {
+     "auroc": 0.57,
+     "ci": [
+      0.469,
+      0.671
+     ]
+    }
+   },
+   "mistral-7B-instruct": {
+    "answers": 136,
+    "hallucinated": 31,
+    "mean words": 97.0,
+    "NLI": {
+     "auroc": 0.788,
+     "ci": [
+      0.681,
+      0.885
+     ]
+    },
+    "LettuceDetect": {
+     "auroc": 0.845,
+     "ci": [
+      0.757,
+      0.925
+     ]
+    },
+    "words": {
+     "auroc": 0.731,
+     "ci": [
+      0.62,
+      0.835
+     ]
+    }
+   },
+   "generator prior": {
+    "model only": {
+     "auroc": 0.685,
+     "ci": [
+      0.647,
+      0.723
+     ]
+    },
+    "model + NLI": {
+     "auroc": 0.748,
+     "ci": [
+      0.712,
+      0.78
+     ],
+     "gain over model": {
+      "diff": 0.063,
+      "ci": [
+       0.04,
+       0.086
+      ],
+      "p": 0.001
+     }
+    },
+    "model + LettuceDetect": {
+     "auroc": 0.873,
+     "ci": [
+      0.841,
+      0.904
+     ],
+     "gain over model": {
+      "diff": 0.188,
+      "ci": [
+       0.144,
+       0.231
+      ],
+      "p": 0.001
+     }
+    },
+    "model + words": {
+     "auroc": 0.756,
+     "ci": [
+      0.717,
+      0.793
+     ],
+     "gain over model": {
+      "diff": 0.07,
+      "ci": [
+       0.037,
+       0.104
+      ],
+      "p": 0.001
+     }
+    }
+   }
+  },
+  "length": {
+   "tercile limits (words)": [
+    85.0,
+    129.0
+   ],
+   "terciles": {
+    "short": {
+     "answers": 284,
+     "hallucinated": 24,
+     "NLI": {
+      "auroc": 0.656,
+      "ci": [
+       0.516,
+       0.776
+      ]
+     },
+     "LettuceDetect": {
+      "auroc": 0.75,
+      "ci": [
+       0.649,
+       0.852
+      ]
+     }
+    },
+    "middle": {
+     "answers": 298,
+     "hallucinated": 42,
+     "NLI": {
+      "auroc": 0.645,
+      "ci": [
+       0.563,
+       0.726
+      ]
+     },
+     "LettuceDetect": {
+      "auroc": 0.765,
+      "ci": [
+       0.679,
+       0.855
+      ]
+     }
+    },
+    "long": {
+     "answers": 293,
+     "hallucinated": 94,
+     "NLI": {
+      "auroc": 0.673,
+      "ci": [
+       0.611,
+       0.736
+      ]
+     },
+     "LettuceDetect": {
+      "auroc": 0.853,
+      "ci": [
+       0.798,
+       0.905
+      ]
+     }
+    }
+   },
+   "log words only": {
+    "auroc": 0.697,
+    "ci": [
+     0.65,
+     0.743
+    ]
+   },
+   "log words + NLI": {
+    "auroc": 0.728,
+    "ci": [
+     0.684,
+     0.77
+    ],
+    "gain over words": {
+     "diff": 0.031,
+     "ci": [
+      0.012,
+      0.05
+     ],
+     "p": 0.002
+    }
+   },
+   "log words + LettuceDetect": {
+    "auroc": 0.844,
+    "ci": [
+     0.804,
+     0.881
+    ],
+    "gain over words": {
+     "diff": 0.147,
+     "ci": [
+      0.106,
+      0.186
+     ],
+     "p": 0.001
+    }
+   }
+  },
+  "calibration": {
+   "base rate": 0.183,
+   "NLI": {
+    "ECE raw": 0.504,
+    "Brier raw": 0.479,
+    "ECE Platt": 0.009,
+    "Brier Platt": 0.142,
+    "mean raw score": 0.685
+   },
+   "LettuceDetect": {
+    "ECE raw": 0.12,
+    "Brier raw": 0.118,
+    "ECE Platt": 0.023,
+    "Brier Platt": 0.096,
+    "mean raw score": 0.198
+   }
+  },
+  "cost": {
+   "lettuce median s": 0.67
+  }
+ }
+}

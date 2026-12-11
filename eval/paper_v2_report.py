@@ -155,10 +155,28 @@ def by_model(rows) -> dict:
         s = scores_of(part)
         entry = {"answers": len(part), "hallucinated": int(labels.sum()),
                  "mean words": round(float(s["words"].mean()), 1)}
-        if 3 <= labels.sum() <= len(part) - 3:
+        # Below 10 hallucinated answers, AUROC (and its bootstrap) is too unstable to report.
+        if labels.sum() >= 10:
             for name in ("NLI", "LettuceDetect", "words"):
                 entry[name] = ranking(labels, sources, s[name])
         result[model] = entry
+    result["generator prior"] = generator_prior(rows)
+    return result
+
+
+def generator_prior(rows) -> dict:
+    """Baseline that only knows which model wrote the answer: its hallucination rate in the other
+    folds. Also: does each detector add to it (cross-fitted logistic regression)?"""
+    labels, sources = labels_and_sources(rows)
+    models = sorted({r["model"] for r in rows})
+    onehot = np.array([[r["model"] == m for m in models] for r in rows], dtype=float)
+    prior = oof_logistic(labels, sources, onehot)
+    s = scores_of(rows)
+    result = {"model only": ranking(labels, sources, prior)}
+    for name in ("NLI", "LettuceDetect", "words"):
+        both = oof_logistic(labels, sources, np.column_stack([onehot, s[name]]))
+        result[f"model + {name}"] = {**ranking(labels, sources, both),
+                                     "gain over model": difference(labels, sources, both, prior)}
     return result
 
 
@@ -215,11 +233,14 @@ def part_b(rows, types) -> dict:
 
 # region Main
 def main() -> None:
+    import sys
+
+    qa_only = "--qa-only" in sys.argv   # Part B on QA only, without looking at Study 2 while it runs
     types = span_types()
     qa = qa_rows()
     numbers = {"QA (Study 1 scores)": part_b(qa, types)}
     tasks = {}
-    for task in ("Summary", "Data2txt"):
+    for task in () if qa_only else ("Summary", "Data2txt"):
         rows, failed = v2_rows(task)
         if not rows:
             continue
