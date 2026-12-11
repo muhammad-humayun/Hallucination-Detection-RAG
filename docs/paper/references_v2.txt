@@ -1,5 +1,5 @@
 lewis2020|P. Lewis et al., "Retrieval-augmented generation for knowledge-intensive NLP tasks," in Proc. NeurIPS, 2020. arXiv:2005.11401.
-ji2022|Z. Ji et al., "Survey of hallucination in natural language generation," ACM Comput. Surv., vol. 55, no. 12, 2023, doi:10.1145/3571730.
+ji2022|Z. Ji, N. Lee, R. Frieske, T. Yu, D. Su, Y. Xu, E. Ishii, Y. J. Bang, A. Madotto, and P. Fung, "Survey of hallucination in natural language generation," ACM Comput. Surv., vol. 55, no. 12, Art. no. 248, pp. 1-38, 2023, doi:10.1145/3571730.
 niu2024|C. Niu et al., "RAGTruth: A hallucination corpus for developing trustworthy retrieval-augmented language models," in Proc. ACL, 2024, pp. 10862-10878.
 kovacs2025|Á. Kovács and G. Recski, "LettuceDetect: A hallucination detection framework for RAG applications," arXiv:2502.17125, 2025.
 belyi2024|M. Belyi, R. Friel, S. Shao, and A. Sanyal, "Luna: An evaluation foundation model to catch language model hallucinations with high accuracy and low cost," arXiv:2406.00975, 2024.
@@ -58,3 +58,9 @@ zhang2026|W. Zhang, G. Dai, D. Luo, Y. Wang, and C. Ye, "From hallucination to c
 chen2026dchd|J. Chen, Q. Wu, K. Du, W. Jiang, C. Wang, K. Gu, and X. Du, "DCHD: Density clustering-based hallucination detection in large language models," Knowl.-Based Syst., vol. 351, Art. no. 116607, 2026, doi:10.1016/j.knosys.2026.116607.
 mlaiki2026|N. Mlaiki, "Spectral radius as a hallucination indicator: Mathematical foundations for AI reliability," Knowl.-Based Syst., vol. 351, Art. no. 116767, 2026, doi:10.1016/j.knosys.2026.116767.
 khan2026|M. Z. Khan, P. Billion-Polak, and T. M. Khoshgoftaar, "Hallucination is not one thing: A two-axis taxonomy for structured diagnosis in generative AI," IEEE Access, vol. 14, pp. 119273-119304, 2026, doi:10.1109/ACCESS.2026.3718830.
+janiak2025|D. Janiak, J. Binkowski, A. Sawczyn, B. Gabrys, R. Shwartz-Ziv, and T. Kajdanowicz, "The illusion of progress: Re-evaluating hallucination detection in LLMs," in Proc. EMNLP, 2025, pp. 34728-34745, doi:10.18653/v1/2025.emnlp-main.1761.
+santilli2025|A. Santilli, A. Golinski, M. Kirchhof, F. Danieli, A. Blaas, M. Xiong, L. Zappella, and S. Williamson, "Revisiting uncertainty quantification evaluation in language models: Spurious interactions with response length bias results," in Proc. ACL (Short Papers), 2025, pp. 743-759.
+rathmayr2026|M. Rathmayr, Á. Kovács, and G. Recski, "Grounding probes: Generator-independent hallucination detection from observer model hidden states," arXiv:2610.04642, 2026.
+dubanowska2025|Z. Dubanowska, M. Żelaszczyk, M. Brzozowski, P. Mandica, and M. Karpowicz, "Representation-based broad hallucination detectors fail to generalize out of distribution," in Findings of EMNLP, 2025. arXiv:2509.19372.
+faujdar2026|K. Faujdar and S. Kadvani, "How far can you get without a GPU? A systematic benchmark of lightweight hallucination detection across question answering, dialogue, and summarisation," arXiv:2606.29809, 2026.
+yamada2026|M. Yamada and Y. Arase, "Hallucination span detection with input-side evidence alignment," arXiv:2608.15804, 2026.
