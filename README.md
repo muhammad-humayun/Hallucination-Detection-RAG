@@ -44,6 +44,9 @@ to Check. The 0.99 limit was chosen on these same answers.
 **Learn it:** [docs/Learning_Guide.pdf](docs/Learning_Guide.pdf) explains every topic with YouTube
 links, our research paper in plain words, and what changed in the app because of it.
 
+**Read the paper:** [docs/paper/Research_Paper.pdf](docs/paper/Research_Paper.pdf), *Claim Segmentation and
+Detector Combination for Hallucination Detection in Retrieval-Augmented Generation: An Evaluation on RAGTruth*.
+
 ## Project layout
 
 | Path | Job |
@@ -235,7 +238,7 @@ results are in `eval/results/backup_before_list_fix`.
 
 The list fix did not clearly improve NLI (+0.011, p = 0.33), and NLI did not beat the
 length of the answer (+0.012, p = 0.63). Run it with `eval.paper_nli`, then
-`eval.paper_report`; details in `docs/paper`.
+`eval.paper_report`; details in our paper, [docs/paper/Research_Paper.pdf](docs/paper/Research_Paper.pdf).
 
 ## Known limits
 
