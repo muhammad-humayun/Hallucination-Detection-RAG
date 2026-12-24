@@ -1,5 +1,7 @@
 """API endpoints and the SQLite log, with the pipeline faked (no models)."""
 
+import json
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -50,6 +52,8 @@ def test_log_round_trip(tmp_path):
     db = tmp_path / "logs.db"
     logs.log_interaction(fake_result("first"), "self-checking", db)
     logs.log_interaction(fake_result("second", label="Risky", risk=0.9), "deep", db)
+    detail = json.loads(logs.read_logs(path=db)[0]["detail_json"])
+    assert detail["models"]["provider"] in ("ollama", "groq") and "revision" in detail["models"]["lettuce"]
     rows = logs.read_logs(path=db)
     assert [r["question"] for r in rows] == ["second", "first"]      # newest first
     assert rows[0]["label"] == "Risky" and rows[0]["risk"] == 0.9 and rows[0]["seconds"] == 3.1

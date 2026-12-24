@@ -29,6 +29,21 @@ Question -> Retrieve (vector + BM25, fused, re-ranked)
 | Retrieval confidence | Method 4 | Was the best passage relevant to the question? | Fast |
 | LettuceDetect | Extra | Encoder trained on RAGTruth marks unsupported words | Fast |
 
+**Default score (from our paper).** On 875 RAGTruth QA answers LettuceDetect was the strongest
+single detector (AUROC 0.824), and adding NLI to break its ties gave 0.854. The app therefore
+scores answers as `0.9 × LettuceDetect + 0.1 × NLI`, with Check from 0.45 and Risky from 0.89.
+Retrieval confidence (0.528) and self-consistency get no weight. The LLM judge (0.565) can be
+switched on in the app, but it is shown for information only and does not change the score.
+
+**Safety net.** LettuceDetect gives 0 to some clear errors (a handbook answer with 30 days of
+leave instead of 24). So when NLI is almost certain (0.99 or more) that a sentence is not
+supported, the label is at least Check, whatever the score. On our 140 mixed answers this cut
+the wrong answers labelled Safe from 23 to 11 of 69, and moved 5 more of the 71 correct answers
+to Check. The 0.99 limit was chosen on these same answers.
+
+**Learn it:** [docs/Learning_Guide.pdf](docs/Learning_Guide.pdf) explains every topic with YouTube
+links, our research paper in plain words, and what changed in the app because of it.
+
 ## Project layout
 
 | Path | Job |

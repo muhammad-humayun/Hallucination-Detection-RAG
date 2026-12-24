@@ -138,6 +138,18 @@ def test_method_with_weight_zero_is_not_run_and_score_is_the_same(monkeypatch):
     assert result.risk == expected
 
 
+def test_judge_runs_but_does_not_change_the_score(monkeypatch):
+    called = []
+    monkeypatch.setitem(RISKS, "lettuce", 0.0)
+    fake_methods(monkeypatch, called)
+    weights = {"lettuce": 0.9, "nli": 0.1, "judge": 0.0}
+    monkeypatch.setattr(verify.score, "load_profile", lambda methods: (weights, THRESHOLDS))
+    result = verify.verify_texts("q", "One claim here.", ["text"], ["nli", "lettuce", "judge"])
+    assert "judge" in called and result.skipped == []
+    assert result.weights["judge"] == 0.0
+    assert result.risk == round(0.9 * 0.0 + 0.1 * RISKS["nli"], 3)   # judge's 1.0 is not counted
+
+
 def test_methods_keep_their_order_and_failures_are_skipped(monkeypatch):
     called = []
     fake_methods(monkeypatch, called, fail=("retrieval",))

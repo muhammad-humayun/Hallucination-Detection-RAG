@@ -56,9 +56,17 @@ class Settings(BaseSettings):
 
     # Detection methods. "fast" ones run on every answer; "deep" ones call the
     # LLM again, so they are slower and optional in the app.
-    # Add "lettuce" here to switch on the extra LettuceDetect method.
-    methods: str = "nli,retrieval"
+    # Default follows our paper: LettuceDetect was the strongest detector on
+    # 875 RAGTruth QA answers, and NLI breaks its ties (0.9/0.1 in score.py).
+    # Retrieval confidence was near chance (AUROC 0.528), so it is off.
+    methods: str = "nli,lettuce"
     deep_methods: str = "consistency,judge"
+    # Run in a full check and shown, but not counted in the score: the judge
+    # was close to guessing in the paper (AUROC 0.565).
+    info_methods: str = "judge"
+    # Safety net: LettuceDetect gives 0 to some clear errors ("30 days" for 24).
+    # If NLI is this sure a sentence is unsupported, the label is at least Check.
+    nli_alarm: float = 0.99
     aggregate: str = "max"          # how sentence risks become one answer risk: max | mean | blend
     nli_window: int = 3             # passage sentences per NLI premise
     nli_top_windows: int = 6        # NLI only reads the windows most similar to the sentence

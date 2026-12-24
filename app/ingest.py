@@ -4,6 +4,7 @@ Usage:  python -m app.ingest data/sample.txt [more files...]  [--reset]
 """
 
 import sys
+import threading
 from functools import lru_cache
 from pathlib import Path
 
@@ -26,10 +27,25 @@ def get_embedder():
     return local_first(SentenceTransformer, settings.embed_model, device="cpu")
 
 
-def get_collection(name: str | None = None, reset: bool = False):
-    import chromadb
+_chroma_lock = threading.Lock()
+_chroma_client = None
 
-    client = chromadb.PersistentClient(path=str(CHROMA_DIR))
+
+def get_client():
+    """One Chroma client for the whole app. When two browser sessions created their own
+    client at the same moment, one could get it half-started ("Could not connect to
+    tenant default_tenant"); the lock makes the second session wait instead."""
+    global _chroma_client
+    with _chroma_lock:
+        if _chroma_client is None:
+            import chromadb
+
+            _chroma_client = chromadb.PersistentClient(path=str(CHROMA_DIR))
+        return _chroma_client
+
+
+def get_collection(name: str | None = None, reset: bool = False):
+    client = get_client()
     name = name or settings.collection
     if reset:
         try:

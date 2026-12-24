@@ -80,9 +80,25 @@ def test_combine_renormalises_over_methods_that_ran():
     assert abs(score.combine({"nli": 1.0, "consistency": 0.0}, weights) - 0.625) < 1e-9
 
 
-def test_default_weights_are_the_proposal_formula():
-    risks = {"nli": 1.0, "consistency": 0.5, "judge": 0.0, "retrieval": 1.0}
-    assert abs(score.combine(risks, score.DEFAULT_WEIGHTS) - 0.65) < 1e-9   # 0.5*1 + 0.3*0.5 + 0.2*0
+def test_default_weights_are_the_paper_rule():
+    # 0.9*LettuceDetect + 0.1*NLI; the judge and retrieval do not count.
+    risks = {"lettuce": 1.0, "nli": 0.5, "judge": 1.0, "retrieval": 1.0}
+    assert abs(score.combine(risks, score.DEFAULT_WEIGHTS) - 0.95) < 1e-9
+    assert score.DEFAULT_THRESHOLDS == {"check": 0.45, "risky": 0.89}
+
+
+def test_lettuce_is_on_and_uses_the_paper_rule():
+    from app.config import settings
+    assert settings.method_list() == ["nli", "lettuce"]
+    assert score.load_profile(["nli", "lettuce", "judge"]) == (score.DEFAULT_WEIGHTS, score.DEFAULT_THRESHOLDS)
+
+
+def test_nli_safety_net_turns_safe_into_check():
+    t = score.DEFAULT_THRESHOLDS
+    assert score.final_label(0.1, t, {"lettuce": 0.0, "nli": 0.999}) == "Check"
+    assert score.final_label(0.095, t, {"lettuce": 0.0, "nli": 0.95}) == "Safe"
+    assert score.final_label(0.95, t, {"lettuce": 0.95, "nli": 0.999}) == "Risky"
+    assert score.final_label(0.1, t, {"nli": 0.999}) == "Safe"   # other method sets are unchanged
 
 
 def test_labels_follow_thresholds():

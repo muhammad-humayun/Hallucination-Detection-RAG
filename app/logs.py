@@ -5,9 +5,10 @@ import json
 import sqlite3
 from contextlib import closing
 from datetime import datetime
+from functools import lru_cache
 from pathlib import Path
 
-from app.config import LOG_DB
+from app.config import LOG_DB, MODELS_DIR, settings
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS interactions (
@@ -36,12 +37,35 @@ def connect(path: Path | None = None) -> sqlite3.Connection:
     return conn
 
 
+def revision(repo: str) -> str:
+    """The downloaded snapshot of a Hugging Face model, or "unknown"."""
+    ref = MODELS_DIR / "hub" / f"models--{repo.replace('/', '--')}" / "refs" / "main"
+    try:
+        return ref.read_text(encoding="utf-8").strip()
+    except OSError:
+        return "unknown"
+
+
+@lru_cache(maxsize=1)
+def model_details() -> dict:
+    """Which models answered and checked, so every logged answer can be traced."""
+    detectors = {name: {"model": repo, "revision": revision(repo)} for name, repo in (
+        ("embedding", settings.embed_model), ("rerank", settings.rerank_model),
+        ("nli", settings.nli_model), ("lettuce", settings.lettuce_model))}
+    llm = settings.groq_model if settings.provider == "groq" else settings.llm_model
+    return {"provider": settings.provider, "llm": llm, **detectors}
+
+
 def log_interaction(result: dict, mode: str, path: Path | None = None) -> None:
     v = result.get("verification")
     detail = {
         "seconds": result.get("seconds", {}),
         "method_risks": v.method_risks if v else {},
         "method_seconds": v.method_seconds if v else {},
+        "weights": v.weights if v else {},
+        "thresholds": v.thresholds if v else {},
+        "sentence_risks": [s.method_risks for s in v.sentences] if v else [],
+        "models": model_details(),
         "steps": result.get("steps", []),
         "sources": [f"{p.source} p.{p.page}" for p in result.get("passages", [])],
     }

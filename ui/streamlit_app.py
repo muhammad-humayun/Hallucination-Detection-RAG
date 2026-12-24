@@ -195,6 +195,12 @@ def show_score(v) -> None:
             names = ", ".join(TITLES[m] for m in skipped)
             st.caption(f"Not run, because its weight is 0 and it cannot change the score: {names}.")
         # endregion
+        if v.label == "Check" and v.risk < v.thresholds["check"]:
+            st.caption("Check instead of Safe: the score is low, but NLI is almost certain "
+                       "that a sentence is not supported by the passages.")
+        shown_only = [TITLES[m] for m in v.method_risks if v.weights.get(m, 0) == 0]
+        if shown_only:
+            st.caption(f"Shown for information, not counted in the score: {', '.join(shown_only)}.")
         st.dataframe(sentence_rows, hide_index=True, width="stretch")
 
 
@@ -284,9 +290,11 @@ with st.sidebar:
     st.header("Settings")
     check = st.toggle("Check answers (self-checking RAG)", value=True,
                       help="On = give each answer a hallucination score. Off = plain RAG.")
-    deep = st.toggle("Full check (all three methods)", value=True, disabled=not check,
-                     help="NLI, self-consistency and the LLM judge, as in the proposal. "
-                          "Off = quick check with NLI only, which is much faster.")
+    st.caption("Score: LettuceDetect, with NLI to break ties (the rule from our paper).")
+    deep = st.toggle("Also show the LLM judge (experimental)", value=False, disabled=not check,
+                     help="Asks the LLM to judge each sentence too. Slower. Shown for "
+                          "information only: in our paper it was close to guessing "
+                          "(AUROC 0.565), so it does not change the score.")
     settings.auto_correct = st.toggle("Auto-correct (extra)", value=False, disabled=not check,
                                       help="Retry a Risky answer up to "
                                            f"{settings.max_retries} times, then say I don't know.")

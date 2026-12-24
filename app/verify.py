@@ -64,7 +64,7 @@ def check_sentences(sentences: list, results: dict, weights: dict, thresholds: d
             if i < len(result.notes):
                 notes[name] = result.notes[i]
         risk = round(score.combine(method_risks, weights), 3)
-        level = score.label_for(risk, thresholds)
+        level = score.final_label(risk, thresholds, method_risks)
         checks.append(SentenceCheck(text=text, start=start, end=end, risk=risk, level=level,
                                     method_risks=method_risks, notes=notes))
     return checks
@@ -98,7 +98,9 @@ def verify_texts(question: str, answer: str, contexts: list[str], methods: list[
     # weight 0 cannot change the score, so running it only costs time (the tuned
     # weights give self-consistency 0, and it takes most of the checking time).
     weights, thresholds = score.load_profile(methods)
-    skipped = [m for m in methods if weights.get(m, 0.0) <= 0]
+    # Info-only methods (the judge) still run so the user can see them.
+    info = set(settings.info_methods.split(","))
+    skipped = [m for m in methods if weights.get(m, 0.0) <= 0 and m not in info]
     to_run = [m for m in methods if m not in skipped] or methods
     if to_run is methods:
         skipped = []
@@ -126,7 +128,7 @@ def verify_texts(question: str, answer: str, contexts: list[str], methods: list[
         used_weights[name] = round(weights.get(name, 0.0) / weight_total, 3)
 
     return Verification(
-        label=score.label_for(final_score, thresholds),
+        label=score.final_label(final_score, thresholds, method_risks),
         risk=final_score,
         sentences=check_sentences(sentences, results, weights, thresholds),
         method_risks=method_risks,

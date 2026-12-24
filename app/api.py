@@ -21,7 +21,7 @@ ALLOWED = {".pdf", ".txt", ".md"}
 class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
     check: bool = Field(True, description="False = plain RAG without verification")
-    deep: bool = Field(True, description="Full check: also self-consistency and the LLM judge (slower)")
+    deep: bool = Field(False, description="Also run the LLM judge, shown but not counted in the score (slower)")
     history: list[tuple[str, str]] = Field(
         default_factory=list, description="Earlier [question, answer] pairs, for follow-up questions")
 # endregion

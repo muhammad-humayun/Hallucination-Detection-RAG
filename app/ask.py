@@ -1,7 +1,7 @@
 """Ask a question from the command line.
 
-Usage:  python -m app.ask "your question"            full check (NLI, self-consistency, LLM judge)
-        python -m app.ask "your question" --quick    NLI and retrieval confidence only
+Usage:  python -m app.ask "your question"            LettuceDetect + NLI, and the LLM judge shown (not counted)
+        python -m app.ask "your question" --quick    LettuceDetect + NLI only (the scoring rule)
         python -m app.ask "your question" --plain    plain RAG, no verification
         python -m app.ask                            interactive loop
 """
